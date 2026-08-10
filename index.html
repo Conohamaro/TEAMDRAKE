@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>TEAM DRAKE | We Rule The Server</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Orbitron, Arial, sans-serif;
+      background: #050505;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 45px 45px;
+      z-index: -1;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(4,4,4,.78);
+      border-bottom: 1px solid rgba(218,164,55,.25);
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 900; letter-spacing: 2px;
+    }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .brand span { color: #f0bd57; }
+    nav a {
+      color: #ddd; text-decoration: none; margin-left: 28px;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      transition: .25s;
+    }
+    nav a:hover { color: #f0bd57; }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 120px 7% 70px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(135,28,15,.28), transparent 35%),
+        radial-gradient(circle at 50% 70%, rgba(218,164,55,.08), transparent 35%);
+    }
+    .hero-inner { text-align: center; max-width: 1100px; }
+    .hero-logo {
+      width: min(460px, 78vw);
+      filter: drop-shadow(0 0 35px rgba(220,155,45,.22));
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .eyebrow {
+      margin-top: 18px;
+      color: #f0bd57;
+      font-size: 13px;
+      letter-spacing: 6px;
+      font-weight: 800;
+    }
+    h1 {
+      margin-top: 12px;
+      font-size: clamp(42px, 8vw, 92px);
+      line-height: .95;
+      letter-spacing: 5px;
+      text-shadow: 0 5px 30px #000;
+    }
+    .slogan {
+      margin-top: 20px;
+      font-size: clamp(16px, 2.5vw, 26px);
+      color: #ddd;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+    .slogan b { color: #e9aa38; }
+    .buttons { margin-top: 34px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .btn {
+      display:inline-block; padding:14px 25px; border-radius:5px;
+      text-decoration:none; font-weight:900; letter-spacing:1.5px;
+      font-size:12px; transition:.25s; border:1px solid #bd8b32;
+    }
+    .btn.primary { background:#c08b2e; color:#090909; }
+    .btn.secondary { color:#fff; background:rgba(255,255,255,.03); }
+    .btn:hover { transform: translateY(-3px); box-shadow:0 10px 30px rgba(220,160,50,.2); }
+
+    section { padding: 95px 7%; }
+    .section-title { text-align:center; margin-bottom:45px; }
+    .section-title small { color:#dca43a; letter-spacing:4px; font-size:10px; }
+    .section-title h2 { font-size:clamp(28px,4vw,48px); margin-top:9px; }
+    .section-title p { color:#999; max-width:650px; margin:14px auto 0; line-height:1.7; font-size:13px; }
+
+    .cards {
+      max-width:1100px; margin:auto;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+    }
+    .card {
+      padding:30px; min-height:190px;
+      background:linear-gradient(145deg, #111, #080808);
+      border:1px solid #242424;
+      border-top:2px solid #b7842d;
+      box-shadow:0 20px 50px rgba(0,0,0,.3);
+    }
+    .card .num { color:#dca43a; font-size:12px; font-weight:900; }
+    .card h3 { margin:18px 0 10px; font-size:19px; }
+    .card p { color:#999; font-size:12px; line-height:1.8; }
+
+    .arena {
+      max-width:1100px; margin:auto; display:grid;
+      grid-template-columns:1.1fr .9fr; gap:22px;
+    }
+    .panel {
+      background:#0b0b0b; border:1px solid #242424; padding:32px;
+    }
+    .panel h3 { color:#f0bd57; margin-bottom:20px; }
+    .stat { display:flex; justify-content:space-between; padding:15px 0; border-bottom:1px solid #1d1d1d; font-size:12px; }
+    .stat span:last-child { color:#fff; font-weight:900; }
+    .tag { color:#e4a93e !important; }
+
+    .cta {
+      text-align:center; padding:105px 7%;
+      background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.92)),
+                 radial-gradient(circle at center, #43160e, #050505 65%);
+      border-top:1px solid #241d13; border-bottom:1px solid #241d13;
+    }
+    .cta h2 { font-size:clamp(30px,5vw,60px); }
+    .cta p { color:#999; margin:14px auto 25px; max-width:620px; line-height:1.7; font-size:13px; }
+
+    footer {
+      padding:28px 7%; display:flex; justify-content:space-between;
+      gap:15px; flex-wrap:wrap; color:#777; font-size:10px;
+      letter-spacing:1px; border-top:1px solid #181818;
+    }
+    footer strong { color:#dca43a; }
+
+    @media(max-width:760px) {
+      nav .links { display:none; }
+      .cards, .arena { grid-template-columns:1fr; }
+      section { padding:75px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <img src="assets/team-drake-logo.png" alt="Team Drake Logo">
+    <div>TEAM <span>DRAKE</span></div>
+  </div>
+  <div class="links">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#team">TEAM</a>
+    <a href="#arena">ARENA</a>
+    <a href="#join">JOIN</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <img class="hero-logo" src="assets/team-drake-logo.png" alt="Team Drake Esports Logo">
+      <div class="eyebrow">FIGHT • DOMINATE • CONQUER</div>
+      <h1>TEAM DRAKE</h1>
+      <div class="slogan"><b>WE RULE</b> THE SERVER</div>
+      <div class="buttons">
+        <a class="btn primary" href="#team">MEET THE TEAM</a>
+        <a class="btn secondary" href="#join">JOIN DRAKE</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <small>WHO WE ARE</small>
+      <h2>BUILT TO FIGHT</h2>
+      <p>Team Drake is a competitive fighting squad built around skill, discipline, teamwork and one goal: control the server.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="num">01 / POWER</div>
+        <h3>UNLEASH THE BEAST</h3>
+        <p>Play aggressive. Stay focused. Turn every round into a statement.</p>
+      </article>
+      <article class="card">
+        <div class="num">02 / TEAMWORK</div>
+        <h3>ONE PACK</h3>
+        <p>Every fighter has a role. Every move matters. We win together.</p>
+      </article>
+      <article class="card">
+        <div class="num">03 / DOMINATION</div>
+        <h3>RULE THE SERVER</h3>
+        <p>We don't enter the arena to participate. We enter to dominate.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="section-title">
+      <small>THE PACK</small>
+      <h2>TEAM DRAKE</h2>
+      <p>Meet the leaders and the original members of Team Drake.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="num">OWNER</div>
+        <h3>SHUBH ADI AND DEAD</h3>
+        <p>Owner • Team Founder • Leadership</p>
+      </article>
+      <article class="card">
+        <div class="num">LEADER</div>
+        <h3>SHAHBAZ</h3>
+        <p>Leader • Fighter • Shot Caller</p>
+      </article>
+      <article class="card">
+        <div class="num">OG MEMBER</div>
+        <h3>ALL THE MEMBERS OF TEAM</h3>
+        <p>Original Team Drake members • United • Fearless • Dominant</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="arena">
+    <div class="section-title">
+      <small>THE BATTLEFIELD</small>
+      <h2>ARENA STATUS</h2>
+    </div>
+    <div class="arena">
+      <div class="panel">
+        <h3>OUR MINDSET</h3>
+        <div class="stat"><span>DISCIPLINE</span><span class="tag">MAX</span></div>
+        <div class="stat"><span>TEAMWORK</span><span class="tag">MAX</span></div>
+        <div class="stat"><span>AGGRESSION</span><span class="tag">HIGH</span></div>
+        <div class="stat"><span>COMEBACK POWER</span><span class="tag">MAX</span></div>
+      </div>
+      <div class="panel">
+        <h3>THE DRAKE CODE</h3>
+        <p style="color:#999;line-height:2;font-size:13px">
+          Respect the squad.<br>
+          Never stop improving.<br>
+          Fight until the final round.<br>
+          <strong style="color:#e4a93e">Never surrender the server.</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="join">
+    <h2>READY TO JOIN THE PACK?</h2>
+    <p>Think you've got what it takes? Contact Team Drake and become part of the fight.</p>
+    <a class="btn primary" href="mailto:your@email.com">CONTACT TEAM DRAKE</a>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026 <strong>TEAM DRAKE</strong>. ALL RIGHTS RESERVED.</div>
+  <div>WE RULE THE SERVER.</div>
+  <div>Website Made by <strong>~Hamza</strong></div>
+</footer>
+
+</body>
+</html>
